@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /cache/
+Disallow: /includes/
+Disallow: /setup/
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /ui-showcase/
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /logout.php
+Disallow: /gitcode-callback.php
+Disallow: /gitee-callback.php
+Disallow: /github-callback.php
+Disallow: /gitcode-oauth-upgrade.php
+Disallow: /gitee-oauth-upgrade.php
+Disallow: /github-oauth-upgrade.php
+Disallow: /music-proxy.php
+Disallow: /live2d-frame.php
+Disallow: /status.php
+Disallow: /user.php
+
+Crawl-delay: 5
+
+# 安装向导会自动把下面一行替换为站点地址；旧站升级请保留自己的地址。
+Sitemap: https://example.com/sitemap.php

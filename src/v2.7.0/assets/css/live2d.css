@@ -1,0 +1,268 @@
+/* Live2D 看板娘挂件：精致图标按钮 + hover 浮现 + 玻璃态 */
+/* 依赖 theme-refresh.css 的设计令牌（--glass-*、--shadow-*、--radius-* 等） */
+
+/* ==================== 容器 ==================== */
+.live2d-wrap{
+  position:fixed;right:16px;bottom:16px;z-index:9998;
+  display:flex;flex-direction:column;align-items:flex-end;
+  user-select:none;width:var(--live2d-w,160px);
+}
+
+/* ==================== 提示气泡 ==================== */
+.live2d-tip{
+  order:1;max-width:240px;margin:0 0 10px 0;
+  padding:10px 14px;font-size:13px;line-height:1.6;
+  color:var(--text-primary,#22262a);
+  background:var(--glass-bg,rgba(255,255,255,.88));
+  border:1px solid var(--glass-border,rgba(34,38,42,.08));
+  border-radius:var(--radius-lg,10px);
+  border-bottom-right-radius:var(--radius-sm,5px);
+  box-shadow:var(--shadow-md,0 6px 18px rgba(30,34,38,.07));
+  backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  -webkit-backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  word-break:break-word;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .3s ease,transform .3s ease;
+  pointer-events:none;
+}
+.live2d-tip.live2d-tip--visible{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+.live2d-tip:empty{display:none}
+
+/* ==================== 聊天面板 ==================== */
+.live2d-chat{
+  order:2;
+  width:min(320px,calc(100vw - 32px));
+  margin:0 0 10px 0;
+  background:var(--glass-bg,rgba(255,255,255,.92));
+  border:1px solid var(--glass-border,rgba(34,38,42,.08));
+  border-radius:var(--radius-xl,14px);
+  box-shadow:var(--shadow-lg,0 14px 34px rgba(30,34,38,.09));
+  backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  -webkit-backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  overflow:hidden;
+  animation:live2d-chat-in .25s ease;
+}
+.live2d-chat[hidden]{display:none}
+@keyframes live2d-chat-in{
+  from{opacity:0;transform:translateY(8px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.live2d-chat-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;font-size:13px;font-weight:600;
+  color:var(--text-primary,#22262a);
+  background:transparent;
+  border-bottom:1px solid var(--border-subtle,#e9e8e2);
+}
+.live2d-chat-head button{
+  border:0;background:transparent;font-size:18px;
+  cursor:pointer;color:var(--text-tertiary,#79838c);
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border-radius:var(--radius-sm,5px);
+  transition:background .15s,color .15s;
+}
+.live2d-chat-head button:hover{
+  background:var(--hover-bg,rgba(35,39,43,.045));
+  color:var(--text-primary,#22262a);
+}
+
+.live2d-chat-log{
+  max-height:260px;overflow-y:auto;
+  padding:12px 14px;display:flex;flex-direction:column;gap:8px;
+  font-size:13px;line-height:1.65;
+}
+.live2d-msg{padding:8px 12px;border-radius:var(--radius,8px);max-width:92%;word-break:break-word;white-space:pre-wrap}
+.live2d-msg-bot{
+  align-self:flex-start;
+  color:var(--text-primary,#22262a);
+  background:var(--bg-subtle,#efeee9);
+  border-bottom-left-radius:var(--radius-sm,5px);
+}
+.live2d-msg-user{
+  align-self:flex-end;
+  color:#fff;
+  background:var(--primary-color,#e45757);
+  border-bottom-right-radius:var(--radius-sm,5px);
+}
+
+.live2d-chat-form{
+  display:flex;gap:8px;padding:10px 12px;
+  border-top:1px solid var(--border-subtle,#e9e8e2);
+}
+.live2d-chat-form input{
+  flex:1;min-width:0;padding:8px 12px;font-size:13px;
+  border:1px solid var(--input-border,#d8d7d0);
+  border-radius:var(--radius-full,9999px);
+  background:var(--input-bg,#fff);
+  color:var(--text-primary,#22262a);
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.live2d-chat-form input:focus{
+  border-color:var(--primary-color,#e45757);
+  box-shadow:var(--input-focus-shadow,0 0 0 3px rgba(228,87,87,.1));
+}
+.live2d-chat-form button{
+  padding:8px 14px;font-size:13px;
+  color:#fff;
+  background:var(--primary-color,#e45757);
+  border:0;border-radius:var(--radius-full,9999px);
+  cursor:pointer;white-space:nowrap;
+  transition:background .15s;
+}
+.live2d-chat-form button:hover{background:var(--primary-hover,#d04949)}
+.live2d-chat-form button:disabled{opacity:.5;cursor:default}
+
+/* ==================== 模型舞台 ==================== */
+.live2d-stage{
+  order:3;position:relative;
+  width:var(--live2d-w,160px);height:var(--live2d-h,210px);
+  flex:0 0 auto;
+}
+/* 画布文档固定使用浅色方案；iframe 与内部文档方案一致时才保持透明。 */
+.live2d-frame{display:block;width:100%;height:100%;border:0;background:transparent;overflow:hidden;color-scheme:light}
+.live2d-tool-btn[hidden]{display:none}
+.live2d-load-error .live2d-stage{height:0;overflow:hidden}
+.live2d-load-error .live2d-toolbar{opacity:1;transform:none;pointer-events:auto}
+
+/* ==================== 按钮栏（图标式 hover 浮现） ==================== */
+/* 容器：紧贴模型底部，初始完全透明，hover 时浮现 */
+.live2d-toolbar{
+  order:4;display:flex;gap:4px;
+  margin:4px 0 0 0;width:100%;justify-content:center;flex-wrap:nowrap;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .25s ease,transform .25s ease;
+  pointer-events:none;
+}
+/* 鼠标悬停在整个 wrap（含模型和按钮区域）时，按钮浮现 */
+.live2d-wrap:hover .live2d-toolbar,
+.live2d-toolbar:focus-within{
+  opacity:1;transform:translateY(0);pointer-events:auto;
+}
+
+/* 单个按钮：小圆形图标按钮，精致玻璃态 */
+.live2d-tool-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;
+  font-size:0; /* 隐藏文字，只保留 SVG 图标 */
+  color:var(--text-secondary,#5a636b);
+  background:var(--glass-bg,rgba(255,255,255,.88));
+  border:1px solid var(--glass-border,rgba(34,38,42,.08));
+  border-radius:50%;
+  cursor:pointer;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-sm,0 1px 2px rgba(30,34,38,.05));
+  transition:all .2s ease;
+  position:relative;
+}
+.live2d-tool-btn svg{
+  width:15px;height:15px;flex-shrink:0;
+  pointer-events:none;
+}
+.live2d-tool-btn:hover{
+  color:var(--primary-color,#e45757);
+  background:var(--bg-elevated,#fff);
+  border-color:var(--primary-color,#e45757);
+  box-shadow:0 0 0 3px var(--primary-light,rgba(228,87,87,.1)),var(--shadow-md,0 6px 18px rgba(30,34,38,.07));
+  transform:scale(1.1);
+}
+.live2d-tool-btn:active{
+  transform:scale(.95);
+}
+
+/* tooltip 悬浮提示 */
+.live2d-tool-btn::after{
+  content:attr(aria-label);
+  position:absolute;bottom:calc(100% + 6px);left:50%;
+  transform:translateX(-50%) scale(.9);
+  padding:4px 10px;
+  font-size:11px;line-height:1.4;
+  color:var(--text-inverse,#fff);
+  background:var(--text-primary,#22262a);
+  border-radius:var(--radius-sm,5px);
+  white-space:nowrap;
+  opacity:0;pointer-events:none;
+  transition:opacity .15s,transform .15s;
+}
+.live2d-tool-btn:hover::after{
+  opacity:1;transform:translateX(-50%) scale(1);
+}
+
+/* ==================== 重新召唤按钮 ==================== */
+.live2d-reopen{
+  position:fixed;right:16px;bottom:16px;z-index:9998;
+  display:flex;align-items:center;gap:6px;
+  padding:10px 16px;font-size:13px;
+  color:var(--text-secondary,#5a636b);
+  background:var(--glass-bg,rgba(255,255,255,.92));
+  border:1px solid var(--glass-border,rgba(34,38,42,.08));
+  border-radius:var(--radius-full,9999px);
+  box-shadow:var(--shadow-md,0 6px 18px rgba(30,34,38,.07));
+  backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  -webkit-backdrop-filter:var(--glass-blur,blur(14px) saturate(1.1));
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.live2d-reopen:hover{
+  color:var(--primary-color,#e45757);
+  border-color:var(--primary-color,#e45757);
+  box-shadow:0 0 0 3px var(--primary-light,rgba(228,87,87,.1)),var(--shadow-md);
+}
+.live2d-reopen svg{width:16px;height:16px;flex-shrink:0}
+.live2d-reopen[hidden]{display:none}
+
+/* ==================== 响应式 ==================== */
+@media (max-width:768px){
+  .live2d-wrap{right:8px;bottom:8px}
+  .live2d-chat{width:min(300px,calc(100vw - 16px))}
+  .live2d-chat-log{max-height:180px}
+  /* 移动端按钮常驻显示（无 hover） */
+  .live2d-toolbar{opacity:1;transform:none;pointer-events:auto}
+  .live2d-reopen{right:8px;bottom:8px}
+}
+
+/* ==================== 深色模式 ==================== */
+html[data-theme="dark"] .live2d-tip{
+  background:rgba(15,23,42,.88);color:#e2e8f0;
+  border-color:rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .live2d-chat{
+  background:rgba(15,23,42,.92);color:#e2e8f0;
+  border-color:rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .live2d-chat-head{
+  color:#e2e8f0;border-color:rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .live2d-chat-head button{color:#94a3b8}
+html[data-theme="dark"] .live2d-chat-head button:hover{background:rgba(255,255,255,.06);color:#e2e8f0}
+html[data-theme="dark"] .live2d-msg-bot{background:#1e293b;color:#e2e8f0}
+html[data-theme="dark"] .live2d-chat-form input{
+  background:rgba(15,23,42,.8);border-color:rgba(255,255,255,.1);color:#e2e8f0;
+}
+html[data-theme="dark"] .live2d-chat-form input:focus{
+  border-color:var(--primary-color);
+  box-shadow:0 0 0 3px rgba(239,122,112,.15);
+}
+html[data-theme="dark"] .live2d-tool-btn{
+  background:rgba(15,23,42,.85);color:#94a3b8;
+  border-color:rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .live2d-tool-btn:hover{
+  color:var(--primary-color);
+  background:rgba(30,41,59,.95);
+  border-color:var(--primary-color);
+}
+html[data-theme="dark"] .live2d-tool-btn::after{
+  background:#e2e8f0;color:#0f172a;
+}
+html[data-theme="dark"] .live2d-reopen{
+  background:rgba(15,23,42,.88);color:#94a3b8;
+  border-color:rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .live2d-reopen:hover{
+  color:var(--primary-color);border-color:var(--primary-color);
+}

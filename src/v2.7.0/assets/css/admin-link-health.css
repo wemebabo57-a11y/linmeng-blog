@@ -1,0 +1,69 @@
+.link-health {
+    margin-bottom: 24px;
+    scroll-margin-top: 24px;
+}
+.link-health-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.link-health-description p {
+    margin: 0 0 10px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+.link-health-summary,
+.link-health-progress {
+    color: var(--text-tertiary, var(--text-light));
+    font-size: 13px;
+    line-height: 1.8;
+}
+.link-health-progress[data-error="true"] {
+    color: var(--danger, #dc3545);
+}
+.link-health-table-wrap {
+    overflow-x: auto;
+    width: 100%;
+}
+.link-health-table {
+    min-width: 790px;
+}
+.link-health-table td {
+    vertical-align: top;
+}
+.link-health-url {
+    display: block;
+    max-width: 260px;
+    overflow-wrap: anywhere;
+    margin-top: 4px;
+    font-size: 12px;
+}
+.link-health-reason {
+    max-width: 260px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+.link-health-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.link-health-empty {
+    padding: 24px;
+    color: var(--text-tertiary, var(--text-light));
+    text-align: center;
+}
+.link-health [hidden],
+.link-health-notice[hidden] {
+    display: none !important;
+}
+[id^="admin-link-"] {
+    scroll-margin-top: 24px;
+}
+[id^="admin-link-"]:target {
+    outline: 2px solid var(--primary, #6366f1);
+    outline-offset: -2px;
+}

@@ -1,0 +1,8 @@
+# 看板娘自托管模型目录：禁止 PHP 执行
+# （即使有脚本被放进来也无法运行；模型文件本身只有 .json/.moc/.moc3/.png 等静态资源）
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "(?i:\.(php[0-9]*|phtml|phar|pl|py|sh|cgi|asp|aspx|jsp))$">
+    Require all denied
+</FilesMatch>
