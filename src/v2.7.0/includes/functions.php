@@ -994,7 +994,7 @@ function app_auth_degraded($set = null) {
  * 与维护页分开，便于日志/监控区分「主动维护」与「依赖故障」。
  */
 function app_render_unavailable_page($message = '', $retrySeconds = 5) {
-    $siteName = getSetting('site_name', '林梦的博客');
+    $siteName = getSetting('site_name', '我的博客');
     $message = $message !== '' ? $message : '站点正在连接数据库，请稍后刷新重试。';
 
     while (ob_get_level() > 0) {

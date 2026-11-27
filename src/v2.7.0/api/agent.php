@@ -353,7 +353,7 @@ try {
                 ],
                 'health' => agent_api_health_payload($agentApiAgent),
                 'site' => [
-                    'name' => function_exists('getSetting') ? (string)getSetting('site_name', '林梦的博客') : '林梦的博客',
+                    'name' => function_exists('getSetting') ? (string)getSetting('site_name', '我的博客') : '我的博客',
                     'url' => defined('SITE_URL') ? rtrim((string)SITE_URL, '/') : '',
                 ],
                 'allowed_actions' => agent_api_allowed_actions($agentApiAgent),

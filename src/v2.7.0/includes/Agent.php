@@ -608,7 +608,7 @@ class Agent
         return [
             'generated_at' => date('Y-m-d H:i:s'),
             'site' => [
-                'name' => function_exists('getSetting') ? getSetting('site_name', '林梦的博客') : '林梦的博客',
+                'name' => function_exists('getSetting') ? getSetting('site_name', '我的博客') : '我的博客',
                 'url' => defined('SITE_URL') ? rtrim(SITE_URL, '/') : '',
                 'articles' => self::safeCount("SELECT COUNT(*) FROM app_article WHERE status = 'published'"),
                 'comments' => self::safeCount("SELECT COUNT(*) FROM app_comment WHERE status = 1"),
@@ -961,7 +961,7 @@ class Agent
 
     public static function buildPrompt(array $agent, string $token, bool $includeToken = true): string
     {
-        $siteName = function_exists('getSetting') ? (string)getSetting('site_name', '林梦的博客') : '林梦的博客';
+        $siteName = function_exists('getSetting') ? (string)getSetting('site_name', '我的博客') : '我的博客';
         $siteUrl = defined('SITE_URL') && SITE_URL !== '' ? rtrim((string)SITE_URL, '/') : '';
         $apiUrl = $siteUrl . '/api/agent.php';
         $consoleUrl = $siteUrl . '/agent-console.php';

@@ -250,7 +250,7 @@ $linkSummary = $canLink ? ($brief['link_health']['summary'] ?? []) : [];
 $linkSuspects = $canLink ? ($brief['link_health']['suspects'] ?? []) : [];
 $pendingComments = !$canManageComments && ($canPatrol || $canReply) ? ($brief['pending_comments'] ?? []) : [];
 $awaitingReply = $canReply ? ($brief['awaiting_reply'] ?? []) : [];
-$siteName = (string)($brief['site']['name'] ?? getSetting('site_name', '林梦的博客'));
+$siteName = (string)($brief['site']['name'] ?? getSetting('site_name', '我的博客'));
 $commentStatus = (string)($_GET['comment_status'] ?? 'pending');
 if (!in_array($commentStatus, ['pending', 'approved', 'all'], true)) {
     $commentStatus = 'pending';
