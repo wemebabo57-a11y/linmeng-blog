@@ -131,8 +131,7 @@ CREATE TABLE IF NOT EXISTS `app_link_apply` (
     `reply` VARCHAR(500) NULL,
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    KEY `idx_status` (`status`),
-    `site_avatar` VARCHAR(500) NOT NULL DEFAULT '' COMMENT '头像直链'
+    KEY `idx_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 赞助商
